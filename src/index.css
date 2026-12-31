@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "PakTypeNaskhBasicWide";
+  src: url("https://raw.githubusercontent.com/lateef-shaikh/irani-mushaf/master/PakTypeNaskhBasicWide.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400 700;
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-quran: "Amiri Quran", "Scheherazade New", "Amiri", "Traditional Arabic", serif;
+  --font-indopak: "Scheherazade New", "Noto Naskh Arabic", "Amiri", serif;
+  --font-irani: "PakTypeNaskhBasicWide", "Scheherazade New", "Noto Naskh Arabic", serif;
+  --font-uyghur: "Noto Naskh Arabic", "Scheherazade New", "Amiri", "UKIJ Tuz", serif;
+
+  --color-emerald-brand: #14533C;
+  --color-emerald-brand-dark: #0E3B2B;
+  --color-gold-ornament: #B8934A;
+  --color-gold-soft: #DFD2B5;
+  --color-paper-light: #FFFDF8;
+  --color-paper-canvas: #F6F2E9;
+  --color-paper-dark: #131A16;
+  --color-ink: #1A1D1B;
+  --color-ink-muted: #5A625D;
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-quran {
+  font-family: var(--font-quran);
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+.font-indopak {
+  font-family: var(--font-indopak);
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+.font-irani {
+  font-family: var(--font-irani);
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+.font-uyghur {
+  font-family: var(--font-uyghur);
+  line-height: 2;
+}
+
+/* Tajweed coloring (Dar Al-Ma'rifah standard) */
+.tj-ghunnah { color: #168A45; }
+.tj-ikhfa { color: #0F766E; }
+.tj-idgham_ghunnah { color: #15803D; }
+.tj-idgham_wo_ghunnah { color: #64748B; }
+.tj-idgham_shafawi { color: #059669; }
+.tj-ikhfa_shafawi { color: #0D9488; }
+.tj-iqlab { color: #0369A1; }
+.tj-qalqalah { color: #0284C7; }
+.tj-madd_normal { color: #B45309; }
+.tj-madd_permissible { color: #C2410C; }
+.tj-madd_necessary { color: #B91C1C; }
+.tj-madd_obligatory { color: #DC2626; }
+.tj-ham_wasl { color: #94A3B8; }
+.tj-slnt { color: #94A3B8; }
+.tj-laam_shamsiyah { color: #94A3B8; }
+
+.dark .tj-ghunnah { color: #4ADE80; }
+.dark .tj-ikhfa { color: #2DD4BF; }
+.dark .tj-idgham_ghunnah { color: #4ADE80; }
+.dark .tj-idgham_wo_ghunnah { color: #94A3B8; }
+.dark .tj-idgham_shafawi { color: #34D399; }
+.dark .tj-ikhfa_shafawi { color: #2DD4BF; }
+.dark .tj-iqlab { color: #38BDF8; }
+.dark .tj-qalqalah { color: #38BDF8; }
+.dark .tj-madd_normal { color: #FBBF24; }
+.dark .tj-madd_permissible { color: #FB923C; }
+.dark .tj-madd_necessary { color: #F87171; }
+.dark .tj-madd_obligatory { color: #FCA5A5; }
+.dark .tj-ham_wasl { color: #64748B; }
+.dark .tj-slnt { color: #64748B; }
+.dark .tj-laam_shamsiyah { color: #64748B; }
+
+/* Authentic 15-line Madinah Mushaf page fit */
+.mushaf-line {
+  display: flex;
+  flex-direction: row;
+  direction: rtl;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow: visible;
+}
+
+.mushaf-line-centered {
+  justify-content: center;
+  gap: 0.3em;
+}
+
+.mushaf-word {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 6px;
+  padding-inline: 0.06em;
+  line-height: 1.3;
+  transition: background-color 120ms ease, color 120ms ease;
+  user-select: none;
+  flex-shrink: 1;
+}
+
+.mushaf-word:hover,
+.mushaf-word-loupe {
+  background-color: rgba(20, 83, 60, 0.13);
+}
+
+.dark .mushaf-word:hover,
+.dark .mushaf-word-loupe {
+  background-color: rgba(74, 222, 128, 0.2);
+}
+
+/* Ornamental Mushaf frame */
+.mushaf-page-frame {
+  border: 1.5px solid #C9B282;
+  box-shadow:
+    inset 0 0 0 3px #FFFDF8,
+    inset 0 0 0 4px rgba(184, 147, 74, 0.45),
+    0 2px 16px rgba(20, 40, 30, 0.06);
+}
+
+.dark .mushaf-page-frame {
+  border-color: rgba(212, 177, 106, 0.42);
+  box-shadow:
+    inset 0 0 0 3px #131A16,
+    inset 0 0 0 4px rgba(212, 177, 106, 0.22),
+    0 2px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Authentic Persian/Irani double emerald-and-gold manuscript frame */
+.mushaf-irani-frame {
+  border: 2px solid #14533C;
+  box-shadow:
+    inset 0 0 0 3px #FFFDF8,
+    inset 0 0 0 5px #B8934A,
+    inset 0 0 0 7px #FFFDF8,
+    inset 0 0 0 8px rgba(20, 83, 60, 0.35),
+    0 2px 18px rgba(20, 40, 30, 0.08);
+}
+
+.dark .mushaf-irani-frame {
+  border-color: rgba(74, 222, 128, 0.45);
+  box-shadow:
+    inset 0 0 0 3px #131A16,
+    inset 0 0 0 5px rgba(212, 177, 106, 0.4),
+    inset 0 0 0 7px #131A16,
+    inset 0 0 0 8px rgba(74, 222, 128, 0.2),
+    0 2px 22px rgba(0, 0, 0, 0.4);
+}
+
+/* Subtle custom scrollbars for reading areas */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(20, 83, 60, 0.22) transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(20, 83, 60, 0.22);
+  border-radius: 9999px;
+}
+.dark .thin-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(212, 177, 106, 0.25);
+}
+
+/* Safe area padding */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Ayah number rosette */
+.ayah-end-badge {
+  font-family: "Amiri", "Scheherazade New", serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature emerald glowing mic ring (matches Tarteel reference recording) */
+@keyframes mic-emerald-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55), 0 4px 18px rgba(16, 185, 129, 0.38);
+  }
+  70% {
+    box-shadow: 0 0 0 11px rgba(16, 185, 129, 0), 0 4px 20px rgba(16, 185, 129, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0), 0 4px 18px rgba(16, 185, 129, 0.38);
+  }
+}
+
+.mic-fab-idle {
+  background: radial-gradient(circle at 35% 30%, #6EE7B7 0%, #10B981 55%, #059669 100%);
+  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.2), 0 4px 16px rgba(16, 185, 129, 0.35);
+}
+
+.mic-fab-active {
+  background: radial-gradient(circle at 35% 30%, #A7F3D0 0%, #34D399 45%, #10B981 100%);
+  animation: mic-emerald-pulse 1.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

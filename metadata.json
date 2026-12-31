@@ -1,0 +1,6 @@
+{
+  "name": "Taratil Quran — Medine Mushaf & Hafızlık",
+  "description": "Medine 15-satır ve Tecvitli Mushaf, canlı mikrofon destekli tecvit düzeltme, Taklidi Hafız Kursu, Hafız Sınavı, Hatalarım ve kapsamlı Uygurca/Türkçe tefsir ve meal uygulaması.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
